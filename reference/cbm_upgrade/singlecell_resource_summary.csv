@@ -1,2 +1,2 @@
-source_cells,source_genes,valid_sample_by_subtype_pseudobulks,patient_by_subtype_units,author_fine_cell_types,umap_cells,umap_scope,minimum_cells_per_pseudobulk
-93900,28638,642,378,51,9563,author-annotated epithelial and stromal cells only,20
+source_cells,source_genes,valid_sample_by_subtype_pseudobulks,sample_by_subtype_annotation_rows,retained_fine_cell_types,retained_coarse_fine_strata,patient_by_subtype_units,author_fine_cell_types,umap_cells,umap_scope,minimum_cells_per_pseudobulk
+93900,28638,568,642,48,50,378,51,9563,author-annotated epithelial and stromal cells only,20
