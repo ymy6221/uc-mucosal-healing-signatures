@@ -83,9 +83,20 @@ group_information[, severity_order := data.table::fcase(
 )]
 
 # 同一患者左右结肠的同一亚群取中位数；严重度采用该患者两处活检的较高等级。
-patient_scores <- group_information[!is.na(severity_order), c(
+# Each expression column represents one sample and fine subtype. Multiple coarse
+# annotations can reference that same column. Give each biopsy score one vote.
+# Keep the reported patient-level coarse assignment separate from score aggregation.
+patient_key <- c("patient_short", "fine_annotations_MK_V4")
+eligible_records <- group_information[!is.na(severity_order)]
+coarse_labels <- eligible_records[, .(
+  coarse_cell_type = names(sort(table(coarse_annotations_MK), decreasing = TRUE))[1L]
+), by = patient_key]
+measurement_fields <- c("group", "CoLabs_sample", patient_key, "n_cells",
+                        "severity_order", "condition", robust_ids)
+unique_pseudobulks <- unique(eligible_records[, ..measurement_fields])
+stopifnot(!anyDuplicated(unique_pseudobulks$group))
+patient_scores <- unique_pseudobulks[, c(
   list(
-    coarse_cell_type = names(sort(table(coarse_annotations_MK), decreasing = TRUE))[1L],
     n_samples = data.table::uniqueN(CoLabs_sample),
     n_cells = sum(n_cells),
     severity_order = max(severity_order),
@@ -94,6 +105,8 @@ patient_scores <- group_information[!is.na(severity_order), c(
   lapply(.SD, stats::median, na.rm = TRUE)
 ), by = .(patient_short, fine_annotations_MK_V4),
 .SDcols = robust_ids]
+patient_scores[coarse_labels, on = patient_key, coarse_cell_type := i.coarse_cell_type]
+stopifnot(!anyNA(patient_scores$coarse_cell_type))
 patient_scores[, severity_label := data.table::fcase(
   severity_order == 0, "Healthy control",
   severity_order == 1, "UC severity 0-1",
@@ -300,7 +313,10 @@ data.table::fwrite(umap, file.path(DIR_CBM_RESULTS, "singlecell_fine_umap.csv"))
 resource_summary <- data.table::data.table(
   source_cells = ncol(seurat_object),
   source_genes = nrow(seurat_object),
-  valid_sample_by_subtype_pseudobulks = nrow(group_information),
+  valid_sample_by_subtype_pseudobulks = ncol(pseudobulk_counts),
+  sample_by_subtype_annotation_rows = nrow(group_information),
+  retained_fine_cell_types = data.table::uniqueN(patient_scores$fine_annotations_MK_V4),
+  retained_coarse_fine_strata = nrow(unique(patient_scores[, .(coarse_cell_type, fine_annotations_MK_V4)])),
   patient_by_subtype_units = nrow(patient_scores),
   author_fine_cell_types = data.table::uniqueN(cell_metadata$fine_annotations_MK_V4),
   umap_cells = nrow(umap),
