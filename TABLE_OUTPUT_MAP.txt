@@ -1,0 +1,97 @@
+Numerical sources for the main placebo associations and supplementary tables
+
+All paths in this index are relative to the root of Online Resource 2.
+The displayed endpoints, study design annotations, rounding and footnotes are given in the manuscript and Online Resource 1.
+
+Table 2a (placebo associations)
+  reference/overlap_reanalysis/placebo_meta.csv
+
+S1
+  signatures/published_signature_registry.csv
+  reference/overlap_reanalysis/source_exclusion_map.csv
+
+S2
+  reference/overlap_reanalysis/source_excluded_meta.csv
+
+S3
+  reference/overlap_reanalysis/active_meta.csv
+  reference/overlap_reanalysis/matched_null.csv
+  reference/overlap_audit/audit_summary.csv
+  reference/overlap_audit/within_arm_subject_counts.csv
+
+S4
+  reference/cbm_upgrade/pathway_overlap_audit.csv
+
+S5
+  reference/cbm_upgrade/singlecell_fine_localization_tests.csv
+  scripts/18_singlecell_fine_localization.R
+
+Single-cell population counts and exploratory severity comparisons
+  reference/cbm_upgrade/singlecell_resource_summary.csv
+  reference/cbm_upgrade/singlecell_fine_tests.csv
+
+S6
+  reference/cbm_upgrade/singlecell_osm_axis_localization_tests.csv
+
+S7
+  data/expected_input_checksums.csv
+  scripts/15_verify_public_downloads.R
+
+S8
+  reference/software/package_versions_cbm_upgrade.csv
+  reference/software/sessionInfo_cbm_upgrade.txt
+  reference/software/version_comparison.txt
+
+S9
+  reference/overlap_reanalysis/endpoint_stratified.csv
+  reference/overlap_reanalysis/endpoint_contrasts.csv
+  scripts/26_overlap_reanalysis.R
+
+S10
+  reference/overlap_reanalysis/interaction_precision.csv
+
+S11
+  reference/cbm_upgrade/singlecell_leave_one_patient_out_summary.csv
+
+S12
+  reference/review_clinical_trials/trial_models.csv
+  reference/review_clinical_trials/pooled_models.csv
+  reference/review_clinical_trials/treatment_class_contrasts.csv
+
+S13
+  reference/review_clinical_trials/participant_flow.csv
+  reference/review_clinical_trials/missingness_patterns.csv
+  reference/review_clinical_trials/missingness_variables.csv
+  reference/review_clinical_trials/pooled_models.csv
+
+S14
+  reference/review_clinical_auc/residual_effects.csv
+
+S15
+  reference/review_clinical_auc/incremental_auc.csv
+  reference/review_repeated_cv/full_lrt.csv
+
+S16
+  signatures/epithelial_restitution.csv
+  scripts/05_longitudinal.R
+  journal_output/longitudinal_summary.csv
+
+S17
+  reference/review_telesco/arm_effects.csv
+  reference/review_telesco/pooled_effects.csv
+  reference/review_telesco/pursuit_interaction.csv
+
+S18
+  reference/review_repeated_cv/repeated_cv_summary.csv
+  reference/review_repeated_cv/auc_by_repeat.csv
+
+S19
+  reference/review_pool_sensitivity/antitnf_pool_comparison.csv
+
+S20
+  reference/overlap_reanalysis/stability.csv
+
+Etrolizumab subgroup
+  scripts/12_analyze_benchmark.R
+  journal_output/GSE72819_TNFnaive_sensitivity.csv
+
